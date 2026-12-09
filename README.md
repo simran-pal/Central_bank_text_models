@@ -13,15 +13,15 @@ Both projects use the same design, the same models and the same test metrics, so
 
 ```mermaid
 flowchart LR
-    A[Minutes text<br/>FOMC / RBI MPC] --> B[Split into sentences]
-    B --> C[Qwen3-Embedding-0.6B<br/>local, via LM Studio]
-    L[Hand-labelled sentences<br/>hawkish / dovish / neutral] --> D
-    C --> D[Logistic regression<br/>sentence classifier]
-    D --> E[Stance index per minutes<br/>mean of P(hawkish) − P(dovish)]
-    M[Macro data<br/>inflation, activity] --> F
-    K[Market rates<br/>short rate, yield curve] --> F
-    E --> F[Decision models<br/>multinomial logistic regression]
-    F --> G[Expanding-window backtest<br/>cut / hold / hike probabilities]
+    A["Minutes text<br/>FOMC / RBI MPC"] --> B["Split into sentences"]
+    B --> C["Qwen3-Embedding-0.6B<br/>local, via LM Studio"]
+    L["Hand-labelled sentences<br/>hawkish / dovish / neutral"] --> D
+    C --> D["Logistic regression<br/>sentence classifier"]
+    D --> E["Stance index per minutes<br/>mean of P(hawkish) − P(dovish)"]
+    M["Macro data<br/>inflation, activity"] --> F
+    K["Market rates<br/>short rate, yield curve"] --> F
+    E --> F["Decision models<br/>multinomial logistic regression"]
+    F --> G["Expanding-window backtest<br/>cut / hold / hike probabilities"]
 ```
 
 1. **Sentence classifier.** Each sentence of the minutes is embedded with Qwen3-Embedding-0.6B (run locally). A logistic regression trained on hand-labelled sentences predicts dovish / hawkish / neutral. The baseline is a bag-of-words (word 1–2 gram) logistic regression on the same labels.
