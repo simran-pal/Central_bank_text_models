@@ -1,0 +1,19 @@
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.env
+
+# Third-party, non-commercial inputs: downloaded by the scripts, never committed
+fed/data/raw/minutes/
+fed/data/raw/splits/
+fed/data/raw/*.xlsx
+rbi/data/raw/
+
+# Large or regenerable artefacts
+**/llm_results/*.pkl
+**/llm_results/minutes_recent/
+**/llm_results/*.txt
+rbi/llm_results/rbi_sentences.csv
+fed/data/processed/backtest.pkl
