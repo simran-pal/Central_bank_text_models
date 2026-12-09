@@ -7,7 +7,7 @@
 | Fed decision model | US Federal Reserve (FOMC) | 175 (2005 to Oct 2026) | [`fed/fed_decision_model_v2.ipynb`](fed/fed_decision_model_v2.ipynb) ([static HTML](fed/fed_decision_model_v2.html)) |
 | RBI decision model | Reserve Bank of India (MPC) | 40 (May 2020 to Oct 2026) | [`rbi/rbi_decision_model.ipynb`](rbi/rbi_decision_model.ipynb) ([static HTML](rbi/rbi_decision_model.html)) |
 
-Both projects use the same design, the same models and the same test metrics, so the results can be compared directly. Both notebooks follow the same nine sections: 1 Data · 2 Stance classifier · 3 Stance index · 4 Meeting dataset · 5 Out-of-sample backtest · 6 What drives decisions · 7 Live call · 8 FX risk angle · 9 Limitations and next steps. They run offline in under a minute from the saved outputs. The original bag-of-words Fed notebook is kept as [`fed/fed_decision_model.ipynb`](fed/fed_decision_model.ipynb) (v1).
+Both projects use the same design, the same models and the same test metrics, so the results can be compared directly. Both notebooks follow the same nine sections: 1 Data · 2 Stance classifier · 3 Stance index · 4 Meeting dataset · 5 Out-of-sample backtest · 6 What drives decisions · 7 Live call (Fed) / cut-hold-hike probabilities (RBI) · 8 FX risk angle · 9 Limitations and next steps. They run offline in under a minute from the saved outputs. The original bag-of-words Fed notebook is kept as [`fed/fed_decision_model.ipynb`](fed/fed_decision_model.ipynb) (v1).
 
 ## Method
 
@@ -126,7 +126,11 @@ Bootstrap 95% intervals for paired differences (2,000 resamples of the 40 meetin
 
 ![RBI out-of-sample forecasts, hybrid vs market only](rbi/outputs/backtest.png)
 
-**Latest meeting, 2–4 Dec 2026** (outside the backtest; the decision is known, so this is an out-of-sample check, not a live call). The November market averages were not yet published, so only the macro and text models can score it:
+**Probabilities rather than calls.** For the RBI, the project reports the models' probabilities of a cut, hold or hike instead of calling the next decision. Out of sample, the hybrid model put on average 77% on a hold when the RBI held, 56% on a hike when it hiked and 39% on a cut when it cut. The first move of each cycle got little probability.
+
+![RBI hybrid model: out-of-sample cut / hold / hike probabilities per meeting](rbi/outputs/probabilities.png)
+
+**Latest meeting, 2–4 Dec 2026** (outside the backtest). The November market averages were not yet published, so only the macro and text models can score it:
 
 | Model | P(cut) | P(hold) | P(hike) |
 |---|---|---|---|
@@ -134,7 +138,7 @@ Bootstrap 95% intervals for paired differences (2,000 resamples of the 40 meetin
 | Macro only | 6% | 70% | 24% |
 | **Macro + text** | 3% | 43% | **55%** |
 
-The RBI hiked by 50bp. The October minutes were the most hawkish since May 2022, and the stance index is what moves the forecast from hold to hike. This is one meeting, so it illustrates the mechanism rather than proving it.
+Adding the stance index from the October minutes (the most hawkish since May 2022) shifts probability from hold to hike. The RBI raised the repo rate by 50bp. This is one meeting, so it shows how the text moves the probabilities rather than proving anything.
 
 ## Limitations
 

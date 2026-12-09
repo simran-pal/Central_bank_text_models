@@ -2,7 +2,7 @@
 
 The Fed design applied to the Reserve Bank of India's Monetary Policy Committee (MPC): a hawkish/dovish stance index from **MPC minutes**, plus Indian **macro data** and **market rates**, used to forecast **cut / hold / hike** at each meeting. Results are summarised in the [main README](../README.md).
 
-**Main notebook: [`rbi_decision_model.ipynb`](rbi_decision_model.ipynb)** ([static HTML](rbi_decision_model.html)). It uses the same nine sections and charts as the Fed notebook: data, stance classifier, stance index, meeting dataset, backtest with bootstrap intervals, ordered probit, the latest meeting (Dec 2026), the FX angle, and limitations. It reads the saved outputs below and runs offline in under a minute.
+**Main notebook: [`rbi_decision_model.ipynb`](rbi_decision_model.ipynb)** ([static HTML](rbi_decision_model.html)). It uses the same nine sections and charts as the Fed notebook: data, stance classifier, stance index, meeting dataset, backtest with bootstrap intervals, ordered probit, cut / hold / hike probabilities per meeting (the RBI version reports probabilities and does not call the next decision), the FX angle, and limitations. It reads the saved outputs below and runs offline in under a minute.
 
 ## Pipeline
 
@@ -57,7 +57,7 @@ No 2-year yield is used: no free, scriptable source was found.
 
 ## Status and next steps
 
-- A **live call** for the Feb 2027 meeting needs the Dec 2026 minutes, Nov–Dec market data and Oct–Dec CPI.
+- **Probabilities for the Feb 2027 meeting** from all five models need the Dec 2026 minutes, Nov–Dec market data and Oct–Dec CPI.
 - **Handling COVID-era GDP outliers** (−23% to +23% year on year).
 - **More meetings:** the pre-MPC policy reviews (before Oct 2016) could extend the sample, with regime-change caveats.
 - **2-year yield** (FBIL / CCIL) if a usable source is found.
