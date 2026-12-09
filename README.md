@@ -2,12 +2,12 @@
 
 > **Status: work in progress.** Two proof-of-concept projects that share one idea: read a central bank's own minutes, turn them into a hawkish/dovish **stance index**, and test whether that index helps forecast the next **cut / hold / hike** decision alongside macro data and market rates.
 
-| Project | Central bank | Meetings forecast | Folder |
+| Project | Central bank | Meetings forecast | Main notebook |
 |---|---|---|---|
-| Fed decision model | US Federal Reserve (FOMC) | 175 (2005 to Oct 2026) | [`fed/`](fed/) |
-| RBI decision model | Reserve Bank of India (MPC) | 40 (May 2020 to Oct 2026) | [`rbi/`](rbi/) |
+| Fed decision model | US Federal Reserve (FOMC) | 175 (2005 to Oct 2026) | [`fed/fed_decision_model_v2.ipynb`](fed/fed_decision_model_v2.ipynb) ([static HTML](fed/fed_decision_model_v2.html)) |
+| RBI decision model | Reserve Bank of India (MPC) | 40 (May 2020 to Oct 2026) | [`rbi/rbi_decision_model.ipynb`](rbi/rbi_decision_model.ipynb) ([static HTML](rbi/rbi_decision_model.html)) |
 
-Both projects use the same design, the same models and the same test metrics, so the results can be compared directly.
+Both projects use the same design, the same models and the same test metrics, so the results can be compared directly. Both notebooks follow the same nine sections: 1 Data · 2 Stance classifier · 3 Stance index · 4 Meeting dataset · 5 Out-of-sample backtest · 6 What drives decisions · 7 Live call · 8 FX risk angle · 9 Limitations and next steps. They run offline in under a minute from the saved outputs. The original bag-of-words Fed notebook is kept as [`fed/fed_decision_model.ipynb`](fed/fed_decision_model.ipynb) (v1).
 
 ## Method
 
@@ -50,6 +50,16 @@ Three-class accuracy; chance is about 33%. The embedding classifier beats bag-of
 
 The gain is significant on two of three splits for both banks. The three splits are re-draws of the same labelled pool, so they are not independent tests.
 
+| Fed | RBI |
+|---|---|
+| ![Fed classifier accuracy by split](fed/outputs/v2_classifier.png) | ![RBI classifier accuracy by split](rbi/outputs/classifier.png) |
+
+**The stance indices track the policy cycles:**
+
+![Fed stance index, embedding vs bag-of-words, against the Fed funds target](fed/outputs/v2_stance_index.png)
+
+![RBI stance index against the repo rate](rbi/outputs/stance_index.png)
+
 ### 2. Fed: decision backtest (175 meetings, Feb 2005 to Oct 2026; 124 holds, 33 hikes, 18 cuts)
 
 Original models with the bag-of-words stance index (from `fed/fed_decision_model.ipynb`):
@@ -74,6 +84,8 @@ Replacing the bag-of-words stance index with the embedding stance index (only th
 
 The embedding stance index improves every metric except moves called for the hybrid, which is unchanged. Its correlation with the next decision rises from 0.38 to 0.49. The accuracy gains amount to 2–3 meetings out of 175, so the clearer improvement is in calibration (log loss −0.039 for the hybrid).
 
+![Fed out-of-sample forecasts, hybrid vs market only](fed/outputs/v2_backtest.png)
+
 **Live call for the 8–9 Dec 2026 FOMC meeting** (produced before the announcement):
 
 | Model | P(cut) | P(hold) | P(hike), bag-of-words stance | P(hike), embedding stance |
@@ -83,6 +95,8 @@ The embedding stance index improves every metric except moves called for the hyb
 | Market only | 0% | 44% | 56% | 56% |
 | Macro + market | 0% | 21% | 79% | 79% |
 | Hybrid | 0% | 7–10% | 90% | **93%** |
+
+![Fed live call probabilities, embedding stance](fed/outputs/v2_live_call.png)
 
 ### 3. RBI: decision backtest (40 meetings, May 2020 to Oct 2026; 28 holds, 7 hikes, 5 cuts)
 
@@ -109,6 +123,18 @@ Bootstrap 95% intervals for paired differences (2,000 resamples of the 40 meetin
 | Market only vs Base rate | +2.5 pts [−12.5, +25.0] | −0.111 [−0.331, +0.019] | **−0.265 [−0.629, −0.076]** |
 
 **Reading the RBI results:** adding the text stance index significantly improves the calibration (Brier) of macro-based forecasts. Market rates alone are the strongest single predictor on log loss. With 40 meetings, the full model and the market-only model cannot be told apart statistically, and no model's accuracy is distinguishable from always predicting "hold" (70%).
+
+![RBI out-of-sample forecasts, hybrid vs market only](rbi/outputs/backtest.png)
+
+**Latest meeting, 2–4 Dec 2026** (outside the backtest; the decision is known, so this is an out-of-sample check, not a live call). The November market averages were not yet published, so only the macro and text models can score it:
+
+| Model | P(cut) | P(hold) | P(hike) |
+|---|---|---|---|
+| Base rate (no model) | 21% | 65% | 15% |
+| Macro only | 6% | 70% | 24% |
+| **Macro + text** | 3% | 43% | **55%** |
+
+The RBI hiked by 50bp. The October minutes were the most hawkish since May 2022, and the stance index is what moves the forecast from hold to hike. This is one meeting, so it illustrates the mechanism rather than proving it.
 
 ## Limitations
 
@@ -145,6 +171,8 @@ python src/build_features.py
 python src/backtest.py
 python src/bootstrap_ci.py
 ```
+
+To re-run only the analysis and charts from the saved outputs (no LM Studio, no downloads), open `fed/fed_decision_model_v2.ipynb` or `rbi/rbi_decision_model.ipynb` from its own folder and run all cells.
 
 ## Data sources, citations and licences
 

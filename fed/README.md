@@ -13,8 +13,10 @@ It includes an out-of-sample backtest (175 meetings, 2005 to Oct 2026), a live c
 ```bash
 pip install -r ../requirements.txt
 python get_tdw_data.py                          # downloads the CC BY-NC inputs into data/raw/ (not shipped)
-jupyter notebook fed_decision_model.ipynb       # original model; or open fed_decision_model.html to just read it
+jupyter notebook fed_decision_model.ipynb       # v1, bag-of-words model; or open fed_decision_model.html to just read it
 ```
+
+**Main notebook: [`fed_decision_model_v2.ipynb`](fed_decision_model_v2.ipynb)** ([static HTML](fed_decision_model_v2.html)). It has the same nine sections and charts as v1, with the embedding stance classifier. It reads the embedding results saved in `llm_results/` and runs offline in under a minute; it needs neither LM Studio nor the downloaded inputs.
 
 The embedding upgrade needs an LM Studio server with `text-embedding-qwen3-embedding-0.6b` loaded:
 
@@ -28,8 +30,10 @@ or run `embedding_classifier.ipynb`, a thin notebook over the same functions. Sc
 ## Structure
 
 ```
-fed_decision_model.ipynb   main notebook (executed, with outputs)
-fed_decision_model.html    same notebook as a static page
+fed_decision_model_v2.ipynb main notebook, embedding stance classifier (executed, with outputs)
+fed_decision_model_v2.html same notebook as a static page
+fed_decision_model.ipynb   v1 notebook, bag-of-words stance classifier (executed, with outputs)
+fed_decision_model.html    v1 as a static page
 embedding_classifier.py    embedding upgrade of the sentence classifier (writes only to llm_results/)
 embedding_classifier.ipynb thin notebook running the upgrade step by step (executed, with outputs)
 get_tdw_data.py            downloads the non-commercial inputs from the Trillion Dollar Words repository
@@ -37,9 +41,9 @@ src/stance.py              bag-of-words sentence classifier, export to JSON, doc
 src/data.py                meeting-level dataset with point-in-time features
 src/models.py              models, expanding-window backtest, live call, ordered probit
 data/raw/                  public inputs shipped here; non-commercial inputs downloaded by get_tdw_data.py
-data/processed/            exported bag-of-words classifier, meeting dataset
+data/processed/            exported bag-of-words classifier, meeting datasets (v1 and embeddings)
 llm_results/               embedding upgrade results (CSV)
-outputs/                   charts
+outputs/                   charts (v2_*.png from the v2 notebook)
 ```
 
 ## Data

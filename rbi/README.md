@@ -2,6 +2,8 @@
 
 The Fed design applied to the Reserve Bank of India's Monetary Policy Committee (MPC): a hawkish/dovish stance index from **MPC minutes**, plus Indian **macro data** and **market rates**, used to forecast **cut / hold / hike** at each meeting. Results are summarised in the [main README](../README.md).
 
+**Main notebook: [`rbi_decision_model.ipynb`](rbi_decision_model.ipynb)** ([static HTML](rbi_decision_model.html)). It uses the same nine sections and charts as the Fed notebook: data, stance classifier, stance index, meeting dataset, backtest with bootstrap intervals, ordered probit, the latest meeting (Dec 2026), the FX angle, and limitations. It reads the saved outputs below and runs offline in under a minute.
+
 ## Pipeline
 
 Run from the `rbi/` folder in this order. Every script skips work that is already cached.
