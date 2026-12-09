@@ -1,4 +1,4 @@
-# Central Bank Text Models: predicting rate decisions from what central banks write
+# Central Bank Text Models: Predicting rate decisions from what central banks write
 
 > **Status: work in progress.** Two proof-of-concept projects that share one idea: read a central bank's own minutes, turn them into a hawkish/dovish **stance index**, and test whether that index helps forecast the next **cut / hold / hike** decision alongside macro data and market rates.
 
